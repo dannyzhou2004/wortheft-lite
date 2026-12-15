@@ -1,0 +1,5 @@
+app/src/main/assets/** text eol=lf
+app/src/main/assets/effects/*.wav binary
+app/src/main/res/** text eol=lf
+
+app/src/main/assets/study-speech.bank binary

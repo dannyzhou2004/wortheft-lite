@@ -1,0 +1,4 @@
+interface:
+  display_name: "词册 · 制作个人词书"
+  short_description: "从自有或获许可材料制作词册 Lite 离线词书，校验资源和导入格式"
+  default_prompt: "使用 $wortheft-book 把我的材料制作成可导入的词书，核对授权并校验文件。"

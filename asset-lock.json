@@ -1,0 +1,202 @@
+[
+  {
+    "path": "assets/agpl-license.js",
+    "sha256": "fec4a8bc429f4fd18be8787914500910f0f8362d19f15b588e7a8e286bed402a"
+  },
+  {
+    "path": "assets/cefr-book.js",
+    "sha256": "5fd3aa9b1592e520e88d4b7385d3aa838db7d9c3ac6acc61ffa5614672feee62"
+  },
+  {
+    "path": "assets/completion.js",
+    "sha256": "c7167fcf641e8b7f33ef42d366f0836dc44f3c191ed7a6b3c4a8d6217e85e997"
+  },
+  {
+    "path": "assets/details.js",
+    "sha256": "510392eb9180b5e74b071504edba738e9a17cf433ed0ef1943ced9a5eed662ae"
+  },
+  {
+    "path": "assets/dictionary-examples.js",
+    "sha256": "c720c972e8a53dd4ecbbd82526ac24b6c3c341b346201951e860546e84e66bda"
+  },
+  {
+    "path": "assets/dictionary-grammar.js",
+    "sha256": "1c64855ba5145ff604169bc0e776e0941deff0bade3255f807e43ac275af3fca"
+  },
+  {
+    "path": "assets/dictionary-lexicon.js",
+    "sha256": "f58efacfd62bda720c325dc28984c447fce5a847c7f8f9e93fbb820ce812c7c2"
+  },
+  {
+    "path": "assets/dictionary.js",
+    "sha256": "43a60d1850ced8572256ef6541c2cdcddeb46800436a3a3dcb04032cbd67568f"
+  },
+  {
+    "path": "assets/effect-pack.js",
+    "sha256": "bbc8dbf283982b2723b7993748a047466b4bf4c95c0b7cdc7bd0754e6fa43eae"
+  },
+  {
+    "path": "assets/effects/hint.wav",
+    "sha256": "9615bbccf9be4c766d91ea5f1a8af5da59651c5971be91121f8ea4b66e24a473"
+  },
+  {
+    "path": "assets/effects/right.wav",
+    "sha256": "5ce876778194270c3fb386113f22d585fb140b17eb6aa76187c3a8b783c363b2"
+  },
+  {
+    "path": "assets/effects/slash.wav",
+    "sha256": "6ff9e6f975f3fa542e4c8520b8196acf717d36345a338eed189e3e8916d7069b"
+  },
+  {
+    "path": "assets/effects/start.wav",
+    "sha256": "4ba30533b0941cf846f43d0e241cc0fbaac70571e92c9bf09f2753d143d48063"
+  },
+  {
+    "path": "assets/effects/wrong.wav",
+    "sha256": "5aa472a0296e6311bdb16ac0851e65a1bdd8a4e206eddd44693fde391dc46e49"
+  },
+  {
+    "path": "assets/example-pairs.js",
+    "sha256": "b910ade1eeaa560198bd4b2dcc783b51c3f416cf52386a91dc3dcc2f821d89c4"
+  },
+  {
+    "path": "assets/extras.js",
+    "sha256": "685705ab7361c5e7ff31a28a413d76578eb1cb86aeb230de2d49bd06e80f55a8"
+  },
+  {
+    "path": "assets/flow.js",
+    "sha256": "019a4780a63352ff1ce690058aea81a40ddc9b268c0a10471f0da7f968c9afb2"
+  },
+  {
+    "path": "assets/goethe-books.js",
+    "sha256": "80dbbb3e54455b586508d0f915556988114631037d0bf14c064a6c0b7c4b7a09"
+  },
+  {
+    "path": "assets/home.js",
+    "sha256": "e618102d76de51fe81104cae1c72d31e59f19fef867d33291b814ded46f78e83"
+  },
+  {
+    "path": "assets/index.html",
+    "sha256": "9d72c2d5dd41bcc83fea0692684ee28ce87ab31030ff543f173031ff4382375f"
+  },
+  {
+    "path": "assets/lite.css",
+    "sha256": "bac1bee05b64d1ef1efae5d21e61120a2c8011afb7ed3e13aa598080679a9655"
+  },
+  {
+    "path": "assets/local-tts-license.js",
+    "sha256": "8c6609a0fe97a1f26c583460e07480836ed3bc0874453ae37b6000b0ffae4f6d"
+  },
+  {
+    "path": "assets/lookup-data.js",
+    "sha256": "9f91d63a6fec521e1af2850fd4f3cae6e000a19a642ab13c3f39015d7a5f6a5b"
+  },
+  {
+    "path": "assets/lookup.js",
+    "sha256": "67a4bb5719f6b3ff74c2c965964af95a39348fb504404d03d55f6e6eb3b14303"
+  },
+  {
+    "path": "assets/materials-data.js",
+    "sha256": "c741aaeaf03ec8818452d38231f5d448a21a625dc534a15e522b6f0413ef0d7a"
+  },
+  {
+    "path": "assets/materials.js",
+    "sha256": "b931b95985f0c6d013f68690b450bfb84ced9513f217f28dde8e4cbdbeee7cc9"
+  },
+  {
+    "path": "assets/meaning-overrides.js",
+    "sha256": "1d8ca1f2c01a49392f886e474742b96e3969a008d69273006cb1f9e16ec7c2de"
+  },
+  {
+    "path": "assets/media-ui.js",
+    "sha256": "5b76f8053e5f7e6de0fd62671707f55d4d68a76a139a9b13ee552c20c8a8d1a4"
+  },
+  {
+    "path": "assets/online-ui.js",
+    "sha256": "d3746a9428467ad426f54f9672341340a05d1e5fb560ec4b9251bc22d9bce5a6"
+  },
+  {
+    "path": "assets/online.js",
+    "sha256": "f0099351d6971e7d7a1a9cfdd19afc2fbc7e1c1b640057a8d028eb95b250e36c"
+  },
+  {
+    "path": "assets/pack.js",
+    "sha256": "d278b6cd7e409bafa596e416a2dad4730957eb5c21757d8271267e25a32a1c08"
+  },
+  {
+    "path": "assets/priority.js",
+    "sha256": "6b95be61ff618ce825e1ef4a02833ef4ae4ac9bc810ed4aaa26a915832b3840d"
+  },
+  {
+    "path": "assets/review.js",
+    "sha256": "f169f517662b780d954caee596a757b675f9153c4e6131bf884791a9c7101d13"
+  },
+  {
+    "path": "assets/sample-pack.json",
+    "sha256": "b37e0cef2f4c192cbe9b04d766d3ab76f476d01d4289c12f4e4067f505560461"
+  },
+  {
+    "path": "assets/sb-phrases-data.js",
+    "sha256": "99ffb693bc38238af48afc1371841856e807321f556ecca853fe4508e2489c64"
+  },
+  {
+    "path": "assets/sb-phrases.js",
+    "sha256": "547cb05a3e2a5741f3a4514159c84195dbd454361430c74a1ffade8a6b26cf26"
+  },
+  {
+    "path": "assets/scenes.js",
+    "sha256": "fb034b21085feeea49313ed4abd2ea7182491e160b2548fcea5d713ae5e021aa"
+  },
+  {
+    "path": "assets/senses.js",
+    "sha256": "d9b15cf7759af4a25b2a18f8635057d68e95d96b5a320b27298bcac81f618337"
+  },
+  {
+    "path": "assets/speech-routing.js",
+    "sha256": "c9fa52055490e00d31231ea619dc90077f27be925361ccc3912f1b8ad85b0431"
+  },
+  {
+    "path": "assets/speed-listen.js",
+    "sha256": "02bcd84d1c7789a46c1213cc11b2ab8afb10ca1cfc645db08f6550c3e05b7722"
+  },
+  {
+    "path": "assets/study-speech-index.js",
+    "sha256": "a51454d80339d57bd3f8c26b43d9a25a8c767b79c5757d47cc963438a837e13d"
+  },
+  {
+    "path": "assets/study-speech.bank",
+    "sha256": "75ad1d307577f2dfd9f3cf017dfc88629a778b344dbc032090f842d211bd951c"
+  },
+  {
+    "path": "assets/theme.css",
+    "sha256": "82c4b6cc434d4dd9789a6dfe79139ccff601688ad35788b62caf153bd736f610"
+  },
+  {
+    "path": "assets/training.js",
+    "sha256": "653f49aec8a54f535f7815db3ad8372ff24526ece7056a26550289e8548f21a1"
+  },
+  {
+    "path": "assets/usage-log.js",
+    "sha256": "115fcaddbbf7d6517e08990b0f02b4bb02e1db0bda399b6139d20d6ab86dc6df"
+  },
+  {
+    "path": "assets/version.js",
+    "sha256": "88321457c6400f73cffa702fc136b16c6992823e17e54e4e1ee970c00a89978b"
+  },
+  {
+    "path": "assets/word-frequencies.js",
+    "sha256": "a0a3fd6ab1236096752b259d70d528b530bd7ac5b01b756aae76af84fa7e7d10"
+  },
+  {
+    "path": "assets/wordbooks.js",
+    "sha256": "c497a7a8e9d2c790ab564e6276b0db9d38c187a9bc31ec4790007d0b95c92d1a"
+  },
+  {
+    "path": "res/drawable/book.xml",
+    "sha256": "dac71a308845fb59bacafed31b162703a293ef1434007777b4e6d1b8dc606ac9"
+  },
+  {
+    "path": "res/values/styles.xml",
+    "sha256": "2192c9ebc68667a585d3d2ce35ff08a1ae20c1ea3d031aafe95cab3f63e5cdb9"
+  }
+]

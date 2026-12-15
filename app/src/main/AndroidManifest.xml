@@ -1,0 +1,16 @@
+﻿<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="de.wortheft.lite" android:versionCode="29" android:versionName="0.1">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35"/>
+    <application android:label="Wortheft Lite" android:icon="@drawable/book" android:theme="@style/WortheftTheme"
+        android:allowBackup="false" android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="true"
+        android:extractNativeLibs="true">
+        <activity android:name="de.wortheft.lernen.StudyActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
+

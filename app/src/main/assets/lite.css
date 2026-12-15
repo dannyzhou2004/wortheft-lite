@@ -1,0 +1,92 @@
+.home-screen nav{position:sticky;bottom:auto;top:0;transform:none;left:auto;width:100%;order:-1}
+#view.home-screen{display:flex;flex-direction:column;padding-bottom:24px}
+
+.home-screen .plan-nums{text-align:left}.home-screen .plan-nums>div{padding-inline:1rem}
+.study .choices{grid-template-columns:1fr!important}
+.study .word,.plan-card h2{font-family:Georgia,serif;color:#274335}
+button.primary,#learn{background:#274335!important;color:#fff!important}
+
+
+:root{--ink:#203e34;--green:#215746;--paper:#fffdf6;--line:#d5ddcf}
+html body,body.study,#view.home-screen{background:#f6f4ea;color:var(--ink)}
+.home-screen nav{background:#fffcf4!important;border-bottom:1px solid var(--line);padding:6px 12px;gap:6px}
+.home-screen nav button{min-height:44px;background:transparent;font-size:15px;border-radius:9px}
+.navsymbol{display:none}
+.home-screen nav button[aria-current=page]{background:#214a40;color:#fff}
+.home-screen .head{padding:6px 14px;background:#f6f4ea!important;gap:8px}
+.home-screen .head button,.home-screen .subaction,.home-screen .actions button,.wiki-head button:not(.lookup-token),.study .study-prompt button,.study-footer button:not(.primary),.wiki-footer button:not(.primary){
+ background:#edf2e8;border:1px solid #c8d4c3;border-radius:10px;font-size:14px;color:#214a40;box-shadow:none;padding:8px 12px;min-height:44px;width:auto}
+.home-screen .head .streak{background:transparent;border:0;padding:0}
+.home-screen .card,.wiki-study{background:#fffdf7;border:1px solid #e1dfd1;border-radius:16px}
+.home-screen .plan-card{border-top:4px solid #285644}
+.home-screen .personal-book{background:#244c42;color:#fffbec;border-left:5px solid #cd8b52;font:600 19px Georgia}
+.home-screen progress{accent-color:#286149}
+.plan-card .metric{color:#244c42;font:600 40px Georgia,serif}
+.plan-nums>div+div{border-color:var(--line)}
+.home-screen .gridtools button{background:#edf1e8;border-radius:10px;color:#244c42}
+.home-screen .gridtools button:disabled{opacity:.68}
+.home-screen .plan-actions button{text-align:center;font-size:16px;font-weight:650;border:1px solid #b6c8b7}
+.home-screen .actions{gap:8px;margin-top:12px}
+.study .choices:not(.pictures) button{padding:13px 15px;border:1px solid #ced8ca;border-radius:12px;font-size:17px}
+.study .choices button:not(.miss):not(.correct):not(.scene-option){background:#fffdf6;color:#214a40}
+.study .choices.pictures{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.study .choices button.correct{border-color:#3a8050;background:#d8f6df}
+.study .choices button.miss{border-color:#b7433f;background:#ffe4dd}
+.study .word,.wiki-head h1{font-family:Georgia,serif;line-height:1.28}
+.study .study-top,.study #view>.study-footer,.wiki-footer{background:#fffdf7!important;box-shadow:none}
+.study .counts{font-size:12px;color:#365445}
+.wiki-pronunciation #answer-audio{margin-left:10px}
+.wiki-footer #next{background:#214a40;color:white}
+.study .study-body{padding-bottom:18px}
+.study .study-word mark{color:#1a4938;background:#f8dfaa}
+.word-sheet .accept-credit,.accept-speech-license{display:block;width:100%;margin-top:12px}
+.word-sheet .enable-voice{width:100%}
+@media (max-width:350px){.home-screen .head button{font-size:12px;padding:5px}.home-screen .card{padding:12px}.home-screen .plan-actions button{padding-inline:6px}}
+
+.dictionary-sheet::backdrop{background:#f6f4ea}
+.dictionary-tabs button[aria-pressed=true],.home-screen .filters button[aria-pressed=true]{color:#173f34;background:#dcebdd;border-color:#96b09c}
+.word-sheet h3,.dictionary-card h3{color:#214a40}
+.home-screen #imports,.home-screen #settings,.home-screen #model,.home-screen #browse,.home-screen #favorites,.home-screen #cutlist,.home-screen #switch-book{background:#edf1e8;color:#214a40;border-radius:8px;margin:3px 6px 3px 0}
+
+:root{accent-color:#215746;--dim:#51685e}
+html{scroll-padding-block:70px 86px}
+.home-screen .head{height:auto;min-height:56px;flex-wrap:wrap}
+.home-screen .head .streak{font-size:clamp(12px,3.55vw,16px)}
+.home-screen .bookinfo .spread{flex-wrap:wrap;gap:4px}
+.home-screen .bookinfo b{overflow-wrap:anywhere;flex:1 1 124px}
+.home-screen .bookinfo .subaction{font-size:13px;padding:7px 10px}
+.home-screen .gridtools button{min-width:0;overflow-wrap:anywhere}
+.home-screen .gridtools button[aria-pressed=true],.word-sheet button[aria-pressed=true],.home-screen .resource-tabs button[aria-pressed=true]{background:#225645;color:white}
+.home-screen .gridtools button[aria-pressed=true] small{color:#f5fff6}
+.home-screen .filters button,.home-screen .resource-tabs button,.word-sheet .wordlist button{border:1px solid #cedacf;background:#f3f6ed;color:#214a40}
+.word-sheet,.token-sheet,.word-sheet>header,.token-sheet>header,.word-sheet>.message,.dictionary-tabs{background:#fffdf6;color:#203e34}
+.word-sheet :is(input,textarea,select),.home-screen .searchbox{border:1px solid #b8cdbf;border-radius:10px;background:#fff;color:#203e34}
+.word-sheet .wordlist button{border-radius:10px;padding:12px 14px}
+.word-sheet>header button,.token-sheet .lookup-close,.wiki-head button.subaction{color:#214a40;background:#e8efe5;border:1px solid #c8d4c3}
+.study .study-top{min-height:52px;height:auto}
+.study .study-body .word{overflow-wrap:anywhere}
+.study #view>.study-footer,.wiki-footer{border-top:1px solid #ccd8c9}
+.study .summary{background:#fffdf6;border-radius:16px;margin:18px;border:1px solid var(--line)}
+.home-screen .calendar button.hit,.home-screen .learncta,.wiki-footer #next{color:white;background:#214a40}
+.study .choices button.miss-previous{opacity:.6}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a56325;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Lite uses a reading journal with inline tools and two independent tasks. */
+.agenda{display:grid;gap:10px;margin:16px 0}
+.home-screen .agenda button{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:56px;padding:12px 16px;background:#edf2e8;color:#214a40;border:1px solid #c8d4c3}
+.agenda b{font-size:14px;font-weight:500}
+.home-screen .agenda button:disabled{opacity:.63}
+.home-screen .review-modes{grid-template-columns:1fr}
+.study .combo-badge{position:static;margin-left:auto;white-space:nowrap;background:#225645}
+.study .journal .counts{font-size:14px;letter-spacing:.03em}
+.study .journal+.study-body .study-word{text-align:left;padding:20px 16px;background:#fffdf6;border-left:4px solid #be864d;border-radius:4px 14px 14px 4px}
+.journal-tools,.journal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.journal-tools button,.journal-links button{background:#e5eee1;border:1px solid #c1d4c3;color:#214a40;border-radius:12px;min-height:44px;padding:8px 14px;overflow-wrap:anywhere;max-width:100%}
+.journal-links{margin:0 5%;border-top:1px solid #d5ddcf;padding-top:14px}
+.journal-links #kill{margin-left:auto;background:transparent;color:#655749}
+.study #view:has(.journal-links) .study-body{padding-bottom:0}
+
+.wiki-study section:empty{display:none}
+.study .study-top .last{min-width:0}
+.study .study-top .combo-badge{position:static;white-space:nowrap;flex-shrink:0}

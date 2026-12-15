@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wortheft Lite</title>
+<style>
+:root{color-scheme:light;--green:#184a3d;--ink:#1b3028;--dim:#53675d;--paper:#fbfaf4;--line:#cbd6c9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f1f3eb;font:16px/1.55 system-ui,sans-serif}
+main{width:min(100%,640px);margin:auto;padding:16px clamp(16px,5vw,32px) 28px}
+header,.spread,.filters,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{height:48px;gap:12px;border-bottom:1px solid var(--line);margin-bottom:20px;font-weight:650}
+.brand{font:italic bold 26px Georgia,serif;color:var(--green)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,5vw,30px);margin-bottom:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,8vw,42px);line-height:1.2;margin:12px 0 16px}
+h2{font-size:17px;margin-bottom:12px}.eyebrow{font:600 13px/1.6 system-ui;letter-spacing:.08em}.muted,small{color:var(--dim)}
+.hero{background:var(--green);color:white;border-color:transparent}.hero .eyebrow{color:#d6e4bd}.hero p{color:#e2edde}
+.spread{justify-content:space-between}.filters{margin:0 0 16px}
+button{color:var(--ink);font:inherit;min-height:48px;padding:9px 16px;border:1px solid #aebfb0;background:var(--paper);border-radius:12px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #ae7127;outline-offset:2px}
+button:disabled{opacity:.55}.filters button[aria-pressed=true]{background:#e2edda;border-color:var(--green);font-weight:bold}
+.primary{background:var(--green);border-color:var(--green);color:white;font-weight:650}
+.actions{margin-top:20px}.actions button{flex:1 1 144px}
+progress{display:block;width:100%;height:8px;accent-color:var(--green);margin:12px 0}
+.word{font:600 clamp(28px,8vw,44px)/1.18 Georgia,serif;overflow-wrap:anywhere;letter-spacing:-.02em}
+.forms{font:19px/1.45 Georgia,serif;overflow-wrap:anywhere;margin:-6px 0 15px}
+.choices{display:grid;gap:9px;margin:12px 0}.choices button{text-align:left;overflow-wrap:anywhere}
+.choices button:disabled{opacity:1}.choices .correct{background:#deecd7;border-color:#457544}.choices .miss{background:#f8e4d8;border-color:#a85c34}
+.answer{border-top:1px solid var(--line);padding-top:12px}.answer p{margin:4px 0 10px}.answer .primary{width:100%;margin-top:12px}
+details{color:var(--dim);overflow-wrap:anywhere}summary{cursor:pointer;padding:8px 0}
+#notice{color:#804321;margin-top:8px}
+.pictures{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pictures button{position:relative;display:grid;place-items:center;min-height:110px;padding:12px;background:#edf3ee}
+.pictures button:nth-child(2){background:#f7ecdb}.pictures button:nth-child(3){background:#e8efe5}.pictures button:nth-child(4){background:#f1e8ed}
+.pictures .letter{position:absolute;top:6px;left:10px;font:600 13px/1.5 system-ui;color:#495c53}
+.pictures .icon{font:48px/1.3 "Noto Color Emoji","Segoe UI Emoji",sans-serif}
+.pictures button.correct{border:3px solid #457544}.pictures button.miss{border:3px dashed #a85c34}
+</style>
+<link rel="stylesheet" href="theme.css">
+<style>
+body.study{background:#fff;color:#25352f}body.study main{max-width:620px;width:100%;margin:auto;padding:0 0 76px}body.study main>header{display:none}
+.study .study-top{display:flex;align-items:center;height:44px;gap:12px;border-bottom:1px solid #e8efe5;padding:0 14px 0 6px}
+.study .study-top button{border:0;background:transparent;font:32px/1 system-ui;width:44px;height:44px;min-height:44px;padding:0;color:#4d6f62}
+.study .counts{font-size:10px;line-height:1.35;color:#608b7a}.study .last{border-left:1px solid #e8efe5;padding-left:16px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:#638e7d}
+.study .study-body{padding:12px clamp(16px,5vw,36px);margin:0 auto}
+.study .study-word{text-align:center;padding:16px 0 10px}.study .word{font:650 clamp(28px,8vw,46px)/1.2 system-ui;margin:8px 0}
+.study .forms{font:16px/1.5 system-ui;color:#5d8676;margin:7px 0}.study .study-prompt{display:flex;align-items:center;justify-content:space-between;margin:10px 0;color:#5e8878;gap:8px;font-size:13px}
+.study .study-prompt button,.study #verify{border:0;background:#e8efe5;color:#235f50;padding:6px 12px;border-radius:6px;min-height:36px;font-size:13px}
+.study .choices button{border-color:#e8efe5;background:#fff}.study .pictures button{background:#f6f7f0;border:1px solid #e8efe5;border-radius:8px;min-height:clamp(88px,18vh,148px)}
+.study .pictures button:nth-child(2){background:#f9f4e9}.study .pictures button:nth-child(3){background:#eaf3f3}.study .pictures button:nth-child(4){background:#f4eef5}
+.study .choices button.correct{border:2px solid #2d944c;background:#ecf8ee}.study .choices button.miss{border:2px solid #cc494d;background:#fff1f1}
+.study .choices button.ruled-out{opacity:.35}.study .recall-panel{text-align:center;background:#f6f7f0;padding:26px 8px;color:#5d8676}.study #verify{margin:12px}
+.study .study-footer{display:flex;justify-content:space-evenly;align-items:center;gap:4px;position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);background:white;border-top:1px solid #e8efe5;padding:12px 20px;z-index:2}
+.study .study-footer button{font:600 14px system-ui;width:85px;height:36px;min-height:36px;padding:0;background:#f6f7f0;border:0;border-radius:6px;color:#54786a}
+.study .study-footer img,.study .study-top img{width:24px;height:24px;vertical-align:middle;object-fit:contain}
+.study .choices button.correct,.study .choices button.miss{position:relative;padding-right:28px}
+
+.study .answer{border-color:#e8efe5;margin-top:12px}.study .answer .primary,.study .summary .primary{background:#235f50;border:0;color:white}
+.study .summary{padding:36px 22px}.study #notice{padding:0 20px}.study .choices[hidden],.study .recall-panel[hidden]{display:none}
+</style>
+<link rel="stylesheet" href="lite.css">
+<main><header><span class="brand">Wortheft</span><span>德语随身词册</span></header><div id="view"></div><p role="status" id="notice"></p></main>
+<script id="bank" type="application/json">[{"w": "das Abendlicht", "m": "傍晚的光线", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "das Fensterbrett", "m": "窗台", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "die Einkaufsliste", "m": "购物清单", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "wegschauen", "m": "移开视线", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "der Umweg", "m": "绕路，迂回路线", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "die Rückfahrt", "m": "返回的行程", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "notieren", "m": "简要记下", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "wiederfinden", "m": "重新找到", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "die Bushaltestelle", "m": "公交车站", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "der Schlüssel", "m": "钥匙", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "die Verabredung", "m": "约定；约会", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "das Werkzeug", "m": "工具", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "mitbringen", "m": "带来", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}, {"w": "der Wochenmarkt", "m": "每周定期开设的集市", "l": "未分级", "s": "Wortheft 自编", "b": "自编入门词卡"}]</script>
+<script src="cefr-book.js"></script><script src="goethe-books.js"></script><script src="meaning-overrides.js"></script><script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const bookNames={telc:'日常德语',...(cefrBook.length?{cefr:'分级练习'}:{})};
+for(const [level,rows] of Object.entries(goetheBooks))if(rows.length)bookNames[level]=level+' · '+rows.length+' 词';
+const savedBook=window.localStorage.getItem('wortheft-book');
+const bookMode=Object.hasOwn(bookNames,savedBook)?savedBook:(goetheBooks.A1?.length?'A1':'telc');
+const bookTitle=bookNames[bookMode];
+const goetheRows=goetheBooks[bookMode];
+const activeBookRows=goetheRows||(bookMode==='cefr'?cefrBook:null);
+const bookStoragePrefix=book=>book==='telc'?'':book+'.';
+const bookPrefix=bookStoragePrefix(bookMode);
+const studyLevels=goetheRows?['全部',bookMode]:['全部','A1','A2','B1','B2','C1','C2','未分级','自选'];
+const localStorage={
+ getItem:k=>window.localStorage.getItem(bookPrefix+k),
+ setItem:(k,v)=>window.localStorage.setItem(bookPrefix+k,v),
+ removeItem:k=>window.localStorage.removeItem(bookPrefix+k)
+};
+const words=activeBookRows?activeBookRows.map(r=>({w:r[1],m:r[2],l:r[3],ipa:r[4],voice:r[5],lemma:r[0],s:'WikDict · 参考分级',b:'备考参考分级'})):JSON.parse(byId('bank').textContent);
+for(const word of words){
+ const lemma=word.lemma||word.w.split(' — ')[0].replace(/^(der|die|das|sich) /u,'');
+ if(Object.hasOwn(meaningReviews,lemma)){
+  word.m=reviewedMeanings(lemma).join('；');
+
+ }
+}
+const key='wortheft.android.v1';
+const fresh=()=>({level:'全部',marks:{},learned:{},round:null});
+let state=fresh();
+try {
+  const saved=JSON.parse(localStorage.getItem(key));
+  if(saved && studyLevels.includes(saved.level) && saved.marks && typeof saved.marks==='object') state=saved;
+} catch {}
+state.learned ||= {};
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(state))}
+  catch{byId('notice').textContent='本机存储不可用，退出后可能无法恢复进度。'}
+}
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const view=byId('view');
+const ids=words.map((_,i)=>i);
+const illustrations={};
+const pictureIds=ids.filter(i=>Object.hasOwn(illustrations,words[i].w));
+function shuffled(items){
+  const copy=items.slice();
+  for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}
+  return copy;
+}
+function pool(){return ids.filter(i=>state.level==='全部'||words[i].l.split(' / ').includes(state.level))}
+function start(review,pictures=false,count=10){
+  const p=shuffled(pool().filter(i=>state.marks[i]!==2&&(!pictures||pictureIds.includes(i))));
+  const order=review?p.filter(i=>state.marks[i]===-1):pendingNewIds(p).concat(prioritySort(p.filter(hasLearned)));
+  if(!order.length)return;
+  state.round={queue:order.slice(0,review||pictures?10:count),pos:0,score:0,review,pictures,choices:[],selected:null};render();
+}
+function loadChoices(i){
+  const mode=kind(state.round,i),field=mode==='reverse'?'w':'m';
+  const candidates=shuffled(['picture','sentencePicture'].includes(mode)?pictureIds:ids);
+  const sense=mode==='sentence'?studySense(i):null,used=new Set([words[i][field],sense?.meaning]),alts=[];
+  for(const j of candidates){
+    if(words[j].w===words[i].w||used.has(words[j][field]))continue;
+    used.add(words[j][field]);alts.push(j);if(alts.length===3)break;
+  }
+  return shuffled([i,...alts]);
+}
+const correctFlashMs=420;
+let answerTimer;
+let closeStudyWiki;
+function clearQuestion(r){
+  r.selected=null;r.choices=[];r.recall=false;r.excluded=null;r.failedChoices=[];
+  delete r.flashUntil;delete r.fill;delete r.questionMode;delete r.showMissWiki;
+  delete r.spokenPos;delete r.wikiSpokenPos;delete r.hintUsed;
+}
+function leave(){
+  stopSentence();
+  const returnBook=state.round?.returnBookFilter;
+  if(state.round?.mode==='plan'){
+    const saved=state.planRounds||={};
+    if((state.round.batch||state.round.day===stamp())&&state.round.pos<state.round.queue.length){
+      state.round.pausedScroll=window.scrollY;
+      saved[state.level]=state.round;
+    }
+    else delete saved[state.level];
+  }
+  if(resumableDrills.includes(state.round?.mode)){
+    const saved=state.completionRounds||={};
+    const key=state.level+':'+state.round.mode;
+    if(state.round.pos<state.round.queue.length)saved[key]=state.round;
+    else delete saved[key];
+  }
+  clearTimeout(answerTimer);closeStudyWiki=null;stopReview(state.round);state.round=null;
+  document.body.classList.remove('study','study-wiki');byId('notice').textContent='';
+  save();home();window.scrollTo(0,0);
+  if(returnBook)browseWords(returnBook);
+}
+window.wortheftBack=()=>{
+  if(closeStudyWiki){closeStudyWiki();return true}
+  if(!state.round)return false;
+  leave();return true;
+};
+function render(){
+  stopSentence();
+  clearTimeout(answerTimer);closeStudyWiki=null;
+  const r=state.round;
+  if(!r){home();return}
+  if(r.mode==='plan')r.day||=stamp();
+  document.body.classList.add('study');document.body.classList.remove('study-wiki');
+  prepareRoundProgress(r);
+  if(r.mode==='speedListen'){speedListen(r);return}
+  if(r.batch&&r.pos>=r.queue.length&&r.batchRest.length){
+    if(r.day!==stamp()){
+      r.day=stamp();
+      r.batchRest=pool().filter(inLearning).concat(todayPlan().fresh);
+      r.newIds=[...new Set(r.newIds.concat(r.batchRest))];
+    }
+    appendStudyGroup(r);save();
+  }
+  if(r.pos>=r.queue.length){
+    if(r.reviewType==='specialty'){
+      view.innerHTML='<div class="summary"><h1>本轮复习已完成</h1><p><button id="done" class="primary">我知道了</button></p></div>';
+      byId('done').onclick=leave;return;
+    }
+    if(r.reviewType==='self'){
+      view.innerHTML='<div class="summary"><h1>本轮自检已完成</h1><p>自检 '+r.queue.length+' 词。</p>'+
+        '<div class="actions"><button id="self-followup" class="primary">复习当日单词</button><button id="done">关闭</button></div></div>';
+      byId('self-followup').onclick=()=>startReview('self',r.queue.filter(i=>state.marks[i]!==2));
+      byId('done').onclick=leave;return;
+    }
+    const pending=roundProgress(r);
+    const slashed=r.slashed||0,misses=r.misses??(r.queue.length-slashed-r.score),attempted=r.score+misses;
+    const planned=r.mode==='plan',met=(planned||r.reviewType==='daily')&&canPunch();
+    const todayKnown=planned||met?pool().filter(i=>daily().includes(i)&&hasLearned(i)):[];
+    if(met){showPlanSettlement(todayKnown);return}
+    view.innerHTML='<div class="summary"><span class="eyebrow">本组完成</span><h1>'+r.score+' / '+attempted+'</h1><p>答对 '+r.score+' 次，答错 '+misses+' 次。'+(slashed?'本组跳过此词 '+slashed+' 个。':'')+'</p>'+(pending.newCount?'<p>仍有 '+pending.newCount+' 个新词待完成，返回首页后可继续。</p>':'')+
+      '<div class="actions"><button class="primary" id="done">'+(r.reviewType?'返回复习':'返回词册')+'</button>'+
+      (planned?'<button id="round-calendar">查看今日学习记录</button>':'')+
+      (todayKnown.length?'<button id="round-self-check">自检今日单词</button>':'')+'</div></div>';
+    bindOptionalButton('round-calendar',()=>{leave();openDailyLog()});
+    bindOptionalButton('round-self-check',()=>{leave();startReview('self',todayKnown)});
+    byId('done').onclick=leave;return;
+  }
+  const i=r.queue[r.pos],x=words[i],forms=x.w.split(' — ');
+  const mode=r.questionMode||=kind(r,i),images=['picture','sentencePicture'].includes(mode),retryable=!['spell','self'].includes(mode);
+  const firstEncounter=r.newIds.includes(i)&&r.queue.indexOf(i)===r.pos;
+  function advance(){
+    if(firstEncounter)finishFirstEncounter(r,i);
+    r.pos++;
+    clearQuestion(r);
+    if(r.mode==='plan'&&!r.batch&&r.day!==stamp()){
+      const {sameDay,ordinary,fresh}=todayPlan();
+      r.day=stamp();r.planStyle=planStyle();
+      r.queue=[...r.queue.slice(0,r.pos),...sameDay,...ordinary,...fresh];
+      r.newIds=fresh;r.reviewIds=[...sameDay,...ordinary];r.finished=[];r.reviewFinished=[];
+    }
+    save();render();window.scrollTo(0,0);
+  }
+  function slash(){confirmSlash(i,()=>{
+    if(r.selected===null)r.slashed=(r.slashed||0)+1;
+    cue('slash');state.marks[i]=2;completeStudyWord(r,i,true);
+    const repeat=r.queue.indexOf(i,r.pos+1);if(repeat>=0)r.queue.splice(repeat,1);
+    save();advance();
+  })}
+  if(r.reviewType==='self'){selfCheckCard(r,i,advance,slash);return}
+  if(mode==='completion'){completionStudy(r,i,advance,slash);return}
+  if(mode==='completionChoice'){completionChoiceStudy(r,i,advance,slash);return}
+  if(mode==='chunkSpell'){chunkSpelling(r,i,advance,slash);return}
+  if(!r.choices.length){r.choices=loadChoices(i);save()}
+  const modeLabel=r.review&&mode==='text'?'复习 · '+modes[mode]:modes[mode];
+  const sense=studySense(i);
+  const headline=mode==='listen'?'听发音，选释义':mode==='reverse'?x.m:mode.startsWith('sentence')?studyExample(i):mode==='pictureMeaning'?'看图，选释义':mode==='spell'?'拼写德语':forms[0];
+  const sentencePrompt=mode.startsWith('sentence'),distinctPrompt=headline!==forms[0];
+  const choices=r.choices.map((j,k)=>{
+    if(!images)return '<button>'+esc(mode==='reverse'?words[j].w:mode==='sentence'&&j===i&&sense?sense.meaning:words[j].m)+'</button>';
+    const [icon,label]=cardImage(j),letter='ABCD'[k],photo=Object.hasOwn(wordScenes,words[j].w);
+    return '<button '+(photo?'class="scene-option" ':'')+'aria-label="'+letter+'，'+esc(label)+'"><span class="letter" aria-hidden="true">'+letter+'</span><span class="icon" aria-hidden="true"><img src="'+icon+'" alt="" loading="eager" decoding="sync" '+(photo?'':'style="width:76px;height:76px;object-fit:contain;vertical-align:middle"')+'></span></button>';
+  }).join('');
+  const previous=r.pos?r.queue[r.pos-1]:null;
+  const last=previous===null?'':'<button id="previous-word">回看 '+esc(words[previous].w)+'</button>';
+  view.innerHTML='<div class="study-top journal"><button id="back" aria-label="返回词册">‹</button>'+studyCounts(r)+'</div>'+
+    '<div class="study-body'+(images?' photo-question':'')+'"><div class="study-word"><small>'+modeLabel+' · '+(r.pos+1)+' / '+r.queue.length+'</small>'+wordBadge(i)+'<h1 lang="de" class="word'+(sentencePrompt?' sentence-prompt':'')+'">'+(sentencePrompt?highlightExample(i,false,headline):esc(headline))+'</h1>'+
+    (!distinctPrompt&&forms.length>1?'<p class="forms" lang="de">'+esc(forms.slice(1).join(' · '))+'</p>':'')+(mode==='pictureMeaning'?'<img class="detail-picture" src="'+cardImage(i)[0]+'" alt="题目图片">':'')+
+    (mode==='spell'?'<p>'+esc(x.m)+'</p>':'')+'</div>'+
+    '<div class="journal-tools"><button id="sound">朗读单词</button><button id="hint">给我线索</button></div>'+
+    '<div class="study-prompt"><span>'+(mode==='sentencePicture'?'请选择最符合以上例句意思的图片':images?'选择对应的图':mode==='reverse'?'选择德语':mode==='spell'?'输入词条首行':mode==='self'?'回忆释义并自评':'选择中文释义')+'</span><button id="recall" aria-pressed="false">回忆模式</button></div>'+
+    '<div class="recall-panel" id="recallPanel" hidden>回忆单词中文意思，再答题验证<br><button id="verify">答题验证</button></div>'+
+    '<div class="choices'+(images?' pictures':'')+'">'+(mode==='spell'?'<form id="spelling"><input id="spelled" autocomplete="off" aria-label="德语拼写"><button>提交</button></form>':mode==='self'?'<button id="forget">不记得</button><button id="remember">记得</button>':choices)+'</div><div id="feedback" aria-live="polite"></div></div>'+
+    '<div class="journal-links">'+last+'<button id="kill">移出练习</button></div>';
+  bindOptionalButton('previous-word',()=>studyWiki(previous,r,render,null));
+  byId('back').onclick=leave;
+  byId('sound').onclick=()=>playClip(i);
+  const buttons=view.querySelectorAll('.choices button');
+  function setRecall(active){
+    r.recall=active;view.querySelector('.choices').hidden=active;
+    byId('recallPanel').hidden=!active;byId('recall').setAttribute('aria-pressed',String(active));save();
+  }
+  byId('recall').onclick=()=>setRecall(!r.recall);byId('verify').onclick=()=>setRecall(false);
+  if(r.recall&&r.selected===null)setRecall(true);
+  function applyHint(){
+    buttons.forEach((b,k)=>{if(!['self','spell'].includes(mode)&&r.excluded.includes(r.choices[k])){b.disabled=true;b.classList.add('ruled-out')}});
+    const clue=sense?.hint||entry(i).phrase||headGrammar(i);
+    byId('hint').disabled=true;byId('hint').textContent='已提示';
+    const prefix=Array.from(forms[0].replace(/^(der|die|das|sich) /i,'')).slice(0,1).join('');
+    byId('feedback').innerHTML='<p class="answer">'+
+      (mode==='reverse'&&prefix?'词头首字母　'+esc(prefix):clue?'用法提示　'+esc(clue):'可以重播发音或结合上下文判断。')+'</p>';
+  }
+  byId('hint').onclick=()=>{
+    cue('hint');setRecall(false);resetConsolidation(r,i);r.hintUsed=true;
+    r.excluded=images?[]:r.choices.filter(j=>j!==i).slice(0,2);save();applyHint();
+  };
+  if(r.excluded&&r.selected!==i)applyHint();
+  byId('kill').onclick=slash;
+  function feedback(){
+    view.querySelector('.counts').innerHTML=studyCountText(r);
+    const ok=r.selected===i;
+    const area=byId('feedback');
+    const choicesArea=view.querySelector('.choices');
+    if(!ok&&retryable){
+      if(r.showMissWiki){
+        studyWiki(i,r,()=>{r.showMissWiki=false;save();render()},slash);return;
+      }
+      const failed=new Set(r.failedChoices||[r.selected]);
+      choicesArea.before(area);
+      const info=entry(i);
+      area.className='retry-feedback';
+      const translation=sentencePrompt&&sense?sense.examples?.[0]?.zh||info.translation:info.translation;
+      const phrase=sense?.collocation||info.phrase;
+      area.innerHTML='<b>答错了，请继续选择</b><p>'+esc(translation||phrase)+'</p>'+
+        (failed.size>1&&translation?'<p lang="de">'+esc(phrase)+'</p>':'');
+      buttons.forEach((b,k)=>{
+        const id=r.choices[k],wrong=failed.has(id);
+        b.disabled=wrong||Boolean(r.excluded?.includes(id));
+        if(wrong)b.classList.add(id===r.selected?'miss':'miss-previous');
+      });
+      return;
+    }
+    if(ok&&retryable){
+      const showWiki=firstEncounter||Boolean(r.failedChoices?.length)||r.hintUsed||Boolean(r.excluded?.length);
+      const next=showWiki?()=>studyWiki(i,r,advance,slash):advance;
+      buttons.forEach((b,k)=>{b.disabled=true;b.classList.remove('miss','miss-previous');if(r.choices[k]===i)b.classList.add('correct')});
+      for(const id of ['kill','hint','recall','previous-word'])if(byId(id))byId(id).disabled=true;
+      area.className='answer-live';area.textContent='回答正确';
+      if(r.combo){
+        const badge=document.createElement('span');badge.className='combo-badge';badge.textContent='连续答对 '+r.combo;
+        badge.setAttribute('aria-hidden','true');view.querySelector('.study-top').append(badge);
+      }
+      const delay=Math.max(0,(r.flashUntil||0)-Date.now());
+      if(!delay){next();return}
+      answerTimer=setTimeout(()=>{if(state.round===r&&r.queue[r.pos]===i&&r.selected===i)next()},delay);
+      return;
+    }
+    if(ok&&firstEncounter){studyWiki(i,r,advance,slash);return}
+    choicesArea.after(area);
+    buttons.forEach((b,k)=>{const j=r.choices[k];b.disabled=true;b.className=['spell','self'].includes(mode)?'':j===i?'correct':j===r.selected?'miss':''});
+    byId('hint').disabled=true;byId('recall').disabled=true;
+    if(byId('spelled'))byId('spelled').disabled=true;
+    area.className='answer';
+    area.innerHTML='<h2 tabindex="-1" class="answer-title '+(ok?'good':'wrong')+'">'+
+      (ok?'回答正确':'答错了 · 已收入错词')+'</h2><div class="answer-card"><div class="spread"><b lang="de">'+esc(x.w)+'</b>'+
+      (hasClip(i)?'<button id="answer-audio">发音</button>':'')+'</div>'+detailContent(i)+'</div><button id="next" class="primary">'+
+      (r.pos+1===r.queue.length?'查看结果':'下一词 →')+'</button>';
+    if(hasClip(i))byId('answer-audio').onclick=()=>playClip(i);
+    byId('next').onclick=advance;
+  }
+  function answer(selected){
+    if(r.selected!==null&&(!retryable||r.selected===i||r.failedChoices?.includes(selected)))return;
+    if(retryable&&r.selected!==null&&!r.failedChoices?.length)r.failedChoices=[r.selected];
+    const ok=selected===i;
+    rateAttempt(r,i,ok);
+    r.selected=selected;markAttempt(r,i,ok);
+    if(ok){
+      r.score++;completeStudyWord(r,i);
+      if(retryable){
+        r.combo=r.failedChoices?.length?0:(r.combo||0)+1;
+        r.flashUntil=Date.now()+correctFlashMs;
+      }
+    } else {
+      r.misses=(r.misses||0)+1;
+      if(retryable){r.combo=0;(r.failedChoices||=[]).push(selected);r.showMissWiki=Boolean(r.specialty)}
+    }
+    save();cue(ok?'right':'wrong');feedback();
+    const title=view.querySelector('.answer-title');
+    if(title){title.focus({preventScroll:true});title.scrollIntoView({block:'start'})}
+    else if(!ok)byId('feedback')?.scrollIntoView({block:'nearest'});
+
+  }
+  if(mode==='spell'){
+    byId('spelling').onsubmit=e=>{e.preventDefault();const typed=byId('spelled').value.trim().normalize('NFC');if(typed)answer(typed===forms[0].normalize('NFC')?i:-1)};
+  } else if(mode==='self'){
+    byId('forget').onclick=()=>answer(-1);byId('remember').onclick=()=>answer(i);
+  } else buttons.forEach((b,k)=>b.onclick=()=>answer(r.choices[k]));
+  if(r.selected!==null)feedback();
+  else if(r.spokenPos!==r.pos||mode==='listen'&&r.__heard!==r.pos){
+    if(mode==='listen')Object.defineProperty(r,'__heard',{value:r.pos,configurable:true});
+    r.spokenPos=r.pos;save();
+    const firstSentence=mode!=='listen'&&firstEncounter&&autoSentence()&&(hasClip(i)||WortheftPacks.audioFor(words[i],'example'))?studyExample(i):'';
+    if(mode==='listen')playClip(i);
+    else if(firstSentence)playSentence(i,firstSentence,null,true);
+    else if(hasClip(i)&&mode!=='reverse'&&mode!=='spell')playClip(i);
+    if(offlineSpeechAllowed()&&window.WortheftOfflineSpeech?.prefetch){
+      const heads=r.queue.slice(r.pos,r.pos+3).filter(k=>words[k]&&!WortheftPacks.audioFor(words[k])).map(learningHead);
+      window.WortheftOfflineSpeech.prefetch(heads[0]||'',heads[1]||'',heads[2]||'');
+    }
+  }
+}
+</script><script src="details.js"></script><script src="example-pairs.js"></script><script src="word-frequencies.js"></script><script src="version.js"></script><script src="priority.js"></script><script src="extras.js"></script><script src="lookup-data.js"></script><script src="online.js"></script><script src="online-ui.js"></script><script src="lookup.js"></script><script src="flow.js"></script><script src="completion.js"></script><script src="speed-listen.js"></script><script src="materials-data.js"></script><script src="materials.js"></script><script src="review.js"></script><script src="pack.js"></script><script src="scenes.js"></script><script src="media-ui.js"></script><script src="senses.js"></script><script src="training.js"></script><script src="wordbooks.js"></script><script src="dictionary-lexicon.js"></script><script src="dictionary-examples.js"></script><script src="dictionary-grammar.js"></script><script src="dictionary.js"></script><script src="agpl-license.js"></script><script src="local-tts-license.js"></script><script src="study-speech-index.js"></script><script src="usage-log.js"></script><script src="effect-pack.js"></script><script src="speech-routing.js"></script><script src="sb-phrases-data.js"></script><script src="sb-phrases.js"></script><script src="home.js"></script></html>
